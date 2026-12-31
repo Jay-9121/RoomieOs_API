@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #211a1d;
+  --color-ink-soft: #66585e;
+  --color-primary: #c9003c;
+  --color-danger: #ad1239;
+  --color-success: #28734b;
+  --radius-input: 0.5rem;
+}
+
+body {
+  background: #faf7f7;
+  color: var(--color-ink);
+  font-family: system-ui, sans-serif;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.display {
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.wordmark {
+  display: inline-block;
+}
+
+.wordmark-crop {
+  display: block;
+  position: relative;
+  width: 10rem;
+  aspect-ratio: 595 / 137;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+/* Frame the light horizontal logo on the supplied brand sheet. */
+.wordmark-crop img {
+  position: absolute;
+  top: 0;
+  left: -22.69%;
+  width: 145.21%;
+  max-width: none;
+  transform: translateY(-44.27%);
+}
+
+.link {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-input);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover { background: #a90032; }
+
+.text-input {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #e8dfe2;
+  border-radius: var(--radius-input);
+  background: #f8f3f4;
+}
+
+.text-input::placeholder { color: #776a6f; }
+.text-input.pr-18 { padding-right: 4.5rem; }
+.text-input[aria-invalid="true"] { border-color: var(--color-danger); }
+
+.auth-shell { display: flex; flex-direction: column; min-height: 100dvh; }
+.auth-header { background: #fff; border-bottom: 1px solid #ede4e7; }
+.auth-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+}
+
+.auth-content {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(26rem, 45vw);
+}
+.auth-photo { position: relative; }
+.auth-photo img { object-fit: cover; }
+.auth-sheet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+.auth-card {
+  width: min(100%, 29rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid #ede4e7;
+  border-radius: 0.85rem;
+  box-shadow: 0 2px 6px #4015220a;
+}
+
+.site-width { width: min(calc(100% - 2.5rem), 76rem); margin-inline: auto; }
+.site-header, .site-nav, .site-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.site-header { justify-content: space-between; min-height: 5rem; padding-block: 1rem; }
+.site-nav { font-size: 0.875rem; font-weight: 650; }
+.site-nav a:hover { text-decoration: underline; }
+.hero { padding-block: clamp(3rem, 10vw, 8rem); }
+.hero > div { max-width: 50rem; }
+.hero h1 { font-size: clamp(2.8rem, 6vw, 6rem); }
+.hero p { color: var(--color-ink-soft); margin-top: 0.85rem; }
+.hero p { max-width: 30rem; font-size: 1.125rem; }
+.site-actions { margin-top: 1.5rem; }
+.site-section { padding-block: 2.5rem; }
+.site-section h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.signup-panel { padding: 1.5rem; border: 1px solid #ede4e7; border-radius: 0.85rem; background: #fff0f2; }
+
+@media (max-width: 760px) {
+  .auth-content { grid-template-columns: 1fr; grid-template-rows: clamp(9rem, 30dvh, 17rem) 1fr; }
+  .auth-sheet {
+    align-items: start;
+    margin-top: -1rem;
+    border-radius: 1rem 1rem 0 0;
+    background: #faf7f7;
+  }
+}
